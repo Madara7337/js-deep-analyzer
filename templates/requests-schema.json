@@ -1,0 +1,29 @@
+[
+  {
+    "_comment": "Schema de referencia para requests.json — borrar este objeto en el output real",
+    "id": "REQ-001",
+    "description": "Descripción humana de qué hace esta request y por qué es relevante",
+    "method": "GET|POST|PATCH|PUT|DELETE",
+    "url": "URL completa con variables como <nombreVariable> donde no se pudo resolver",
+    "headers": {
+      "Authorization": "Bearer <localStorage.getItem('authToken')>",
+      "Content-Type": "application/json",
+      "X-App-Version": "2.4.1"
+    },
+    "params": {
+      "nombreParam": "<fuente del valor>"
+    },
+    "body": {
+      "campo": "<fuente del campo>",
+      "role": "<userData.role>"
+    },
+    "data_sources": {
+      "Authorization": "localStorage — key: authToken",
+      "X-App-Version": "hardcodeado en interceptor — apiClient.js:23",
+      "role": "Redux store — userSlice.currentUser.role — controlable por el usuario"
+    },
+    "source_file": "AdminPanel.chunk.js",
+    "source_line": 4521,
+    "notes": "Observaciones de seguridad: qué probar, qué riesgo existe, hipótesis de vulnerabilidad"
+  }
+]

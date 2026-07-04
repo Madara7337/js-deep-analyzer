@@ -1,0 +1,19 @@
+[
+  {
+    "_comment": "Schema de referencia para findings.json — borrar este objeto en el output real",
+    "id": "FIND-001",
+    "type": "xss|secret|endpoint|misc",
+    "subtype": "dom-xss|stored-xss|reflected-xss|postmessage|prototype-pollution|open-redirect|stripe-key|jwt|etc",
+    "severity": "critical|high|medium|low|info",
+    "confidence": "high|medium|low",
+    "title": "Título corto descriptivo del hallazgo",
+    "description": "Descripción completa del hallazgo y su contexto",
+    "source_file": "nombre-del-archivo.js",
+    "source_line": 234,
+    "snippet": "Código relevante con contexto (mínimo 5 líneas)",
+    "impact": "Qué puede hacer un atacante si explota esto",
+    "steps_to_reproduce": "Pasos concretos para verificar el hallazgo",
+    "recommendation": "Qué hacer para remediar",
+    "references": []
+  }
+]
