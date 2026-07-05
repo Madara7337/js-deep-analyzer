@@ -50,6 +50,33 @@ const url = atob("aHR0cHM6Ly9hcGkuY29ycC5jb20=");
 // → https://api.corp.com
 ```
 
+### Call sites de la librería HTTP — el patrón que atrapa lo que los demás pierden
+
+Los patrones de arriba dependen de que el path sea un string reconocible (`/api/…`). Pero muchos
+endpoints reales se llaman por un wrapper o con argumentos que no parecen URLs:
+
+```js
+apiCall('orders', orderId)            // no contiene "/api/" ni "/v1/"
+buildEndpoint('checkout', 'confirm')  // constructor custom
+client.request({ url: dynamicPath })  // path en variable
+this.$http.get(RESOURCES.invoices)    // path en constante
+```
+
+Por eso SIEMPRE inventaría cada llamada de la librería HTTP detectada, matchee o no un patrón de texto:
+
+```regex
+fetch\(
+axios\.(get|post|put|delete|patch|request)\(
+[instancia_custom]\.(get|post|put|delete|patch|request)\(   ← nombre real detectado en recon
+\.ajax\(|\$\.(get|post|getJSON)\(
+\.open\(   (cerca de XMLHttpRequest)
+[wrapper_custom]\(   ← ej: apiCall, buildEndpoint, request, http — el que detectaste
+```
+
+Cada call site es un endpoint aunque su argumento sea una variable o una función.
+Si el path es una variable → rastréala (los 7 casos de url-reconstruction.md).
+Si es un helper (`buildEndpoint(a, b)`) → encuentra la definición del helper y resuelve cómo arma la URL.
+
 ## Clasificación de hallazgos
 
 ### Nivel [!] CRÍTICO/ALTO — siempre anotar riesgo
