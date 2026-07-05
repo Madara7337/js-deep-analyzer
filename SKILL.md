@@ -48,11 +48,38 @@ R-12  Cada archivo recibe su propio bloque de registro antes de pasar al siguien
 
 ---
 
+## DIRECTORIO DE OUTPUT
+
+Los 4 archivos se guardan en la misma carpeta que recibiste como input:
+
+```
+[carpeta_input]/
+  ├── js/                     ← archivos analizados (sin tocar)
+  ├── requests.json           ← generado aquí
+  ├── findings.json           ← generado aquí
+  ├── endpoints.txt           ← generado aquí
+  └── summary.md              ← generado aquí
+```
+
+Si el input es una ruta como `/home/user/target/js/` → los outputs van en `/home/user/target/js/`.
+Si el usuario especifica una carpeta de output diferente → usarla. Si no dice nada → usar la carpeta del input.
+
+**Archivos `.map` descomprimidos:**
+Si la carpeta de input contiene archivos `.map` (source maps ya descargados por otra skill),
+leerlos en Fase 1 para obtener los nombres originales de módulos y funciones, y en Fase 2
+para reconstruir URLs con el nombre de módulo real en lugar del chunk ofuscado.
+Los archivos `.map` NO se descargan — si no están presentes en la carpeta, se ignoran.
+Los source maps NO generan un archivo de output propio — su información alimenta
+`findings.json` y `requests.json` con el campo `"source_map_origin": "[modulo.ts:linea]"`.
+
+---
+
 ## INICIO — lo primero que escribes
 
 ```
 === JS DEEP ANALYZER v2 — INICIO ===
-Carpeta: [ruta]
+Carpeta input: [ruta completa]
+Carpeta output: [misma ruta — o ruta alternativa si el usuario la especificó]
 Archivos .js encontrados:
   1. [nombre] — [tamaño aprox]
   2. [nombre] — [tamaño aprox]

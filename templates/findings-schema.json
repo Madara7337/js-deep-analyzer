@@ -14,6 +14,7 @@
     "impact": "Qué puede hacer un atacante si explota esto",
     "steps_to_reproduce": "Pasos concretos para verificar el hallazgo",
     "recommendation": "Qué hacer para remediar",
+    "source_map_origin": "Módulo original si se leyó un .map — ej: 'src/api/payments.ts:89' — omitir si no hay .map",
     "references": []
   }
 ]
